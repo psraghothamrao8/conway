@@ -92,6 +92,17 @@ powershell -ExecutionPolicy Bypass -File scripts/redeploy.ps1 -Environment produ
 
 **Installation link (required by the Codegeist rules):** sharing has been on since 6 Dec 2026 (*Sharing with anyone*, Jira + Confluence; support via this repo's Issues, privacy via `PRIVACY.md`). The link covers the latest production deploy. To change it, go to [developer console](https://developer.atlassian.com/console/myapps/) → Conway → **Distribution** → Edit → **Sharing** (not "within organization", so judges outside your org can install). Fill in the app details, pick **Jira and Confluence**, save, and copy the link into `JUDGE_TESTING.md`.
 
+### Judging readiness (judging runs 5 Jan – 3 Feb 2027)
+
+| Item | Status |
+|---|---|
+| What judges install | The **production** environment, through the sharing link (*Sharing with anyone*, Jira + Confluence). Make the final production deploy **before** copying the link into Devpost, then leave production alone until judging ends. |
+| Clock safety | Kestrel Pay is generated from a fixed date (`2026-12-06T09:00Z`), so its numbers are identical on every day of judging. Site ingestion uses the real clock and a 90-day window. |
+| Data retention | Site snapshots carry a native KVS TTL (≤ 24 h), so nothing piles up during judging. |
+| Judges' own sites | The Rovo agent needs Rovo on the judge's site. MCP needs an admin to enable the tools (see `JUDGE_TESTING.md`). Everything else works on an empty site. |
+| `conway-sim` trials | Teamwork Collection Standard trial (with Rovo) started on 6 Dec 2026; it lasts 14 days and **auto-renews unless cancelled**. Record the Rovo parts of the video before about 20 Dec. Service Collection Standard has its next bill date on 6 Jan 2027. Neither affects judges, who use their own sites. |
+| Deploys after 5 Jan | May be blocked without `app.rovo` (below). Existing installs keep working. |
+
 ### Before 5 Jan 2027: `app.rovo` metadata
 
 The Forge docs say that from 5 Jan 2027, apps with `rovo:mcp` must define `app.rovo`, or *future* deployments may be blocked (existing installs keep working). As of 6 Dec 2026, neither the stable nor the `next` `@forge/manifest` schema (13.9.1 / 13.10.0-next.4) accepts it, so adding it now would fail validation. When the CLI supports it, add this under `app:` (the description is 88 of 100 characters; the keywords are 38 of 50):
