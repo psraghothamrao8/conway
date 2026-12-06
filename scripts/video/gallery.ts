@@ -1,5 +1,5 @@
 /**
- * Devpost gallery stills (3:2, 1620×1080) pulled from the final render at story beats.
+ * Devpost gallery stills (full 16:9 frames, 1600×900) pulled from the final render at story beats.
  *   npx tsx scripts/video/gallery.ts   → docs/gallery/*.png
  */
 import fs from 'node:fs';
@@ -26,6 +26,6 @@ const shots: [string, number | undefined][] = [
 ];
 for (const [name, t] of shots) {
   if (!t || t < 0) continue;
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', (t / 1000).toFixed(3), '-i', path.join(ROOT, 'video/out/conway-final.mp4'), '-frames:v', '1', '-vf', 'crop=1620:1080:150:0', path.join(OUT, `${name}.png`)]);
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', (t / 1000).toFixed(3), '-i', path.join(ROOT, 'video/out/conway-final.mp4'), '-frames:v', '1', '-vf', 'scale=1600:900:flags=lanczos', path.join(OUT, `${name}.png`)]);
   console.log(r.status === 0 ? `✓ ${name} @ ${(t / 1000).toFixed(1)}s` : `✗ ${name}`);
 }

@@ -1,4 +1,10 @@
-# Codegeist 2026 submission sheet (copy-paste)
+# Codegeist 2026 submission sheet
+
+**Status: SUBMITTED on 7 Dec 2026.**
+- Devpost: https://devpost.com/software/conway-simulate-your-org-before-you-ship-a-reorg
+- Video: https://youtu.be/GdWGZPCwQS0
+- Category: Apps for Software Teams; bonus: Best apps with Teamwork Graph integration.
+- The entry stays editable until 22 Dec 2026, 12:00 PT.
 
 Everything below is ready. Only the steps marked **YOU** need your own click (agreeing to rules or terms, which I'm not allowed to do for you).
 
