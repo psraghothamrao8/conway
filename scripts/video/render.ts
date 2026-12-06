@@ -107,7 +107,7 @@ const waitDays = Math.round((plan.waitingRemovedHours / 24) * 10) / 10;
 
 const json = (o: unknown) => JSON.stringify(o);
 const mcpLines: { text: string; type?: boolean; pause?: number; html?: string }[] = [
-  { text: '→ POST https://mcp.atlassian.com/forge/<conway-app-id>', type: true, pause: 120 },
+  { text: '→ POST https://mcp.atlassian.com/forge/625815a2-22ca-4905-9b58-798478858c7c', type: true, pause: 120 },
   { text: json({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'rebalance-org', arguments: { maxHandoffs: 2, maxCognitiveLoad: 80, maxOrphans: 0, maxMoves: 6 } } }), type: true, pause: 380 },
   { text: '' },
   { text: `← 200 OK · result (deterministic engine output)`, html: `<span class="g">← 200 OK</span> <span class="c">· result (deterministic engine output)</span>`, pause: 160 },
@@ -208,7 +208,7 @@ async function main() {
       (window as any).__vo = v;
       (window as any).__beatLog = [];
       const st = document.createElement('style');
-      st.textContent = '.storybar{display:none!important} .story-btn{visibility:hidden!important} #root{transform-origin:0 0; will-change:transform}';
+      st.textContent = '.storybar{display:none!important} .story-btn{visibility:hidden!important} .published{visibility:hidden!important} #root{transform-origin:0 0; will-change:transform}';
       document.head.appendChild(st);
     }, vo);
     const rig = new Rig();
@@ -257,7 +257,7 @@ async function main() {
         const t = tNow();
         beatsSeen++;
         events.push({ t, type: 'beat', data: { key } });
-        voAt(key, t + (key === 's6b' ? 150 : 250));
+        voAt(key, t + (key === 's6b' ? 500 : 250));
         for (const [at, dur, to] of SHOTS[key] ?? []) rig.add(t + at, dur, to);
       }
       const cam = rig.at(tNow());
@@ -293,7 +293,7 @@ async function main() {
     const shots = fs.existsSync(PROOF_DIR) ? JSON.parse(fs.readFileSync(path.join(PROOF_DIR, 'shots.json'), 'utf8')) : [];
     if (shots.length) {
       voAt('proof', tNow() + 500);
-      await card('proof', Math.max(8000, voMs('proof') + 1800), { imgs: shots.map((x: any) => ({ src: `/proof/${x.file}`, label: x.label, url: x.url })) });
+      await card('proof', Math.max(12000, voMs('proof') + 2200), { imgs: shots.map((x: any) => ({ src: `/proof/${x.file}`, label: x.label, url: x.url })) });
     }
   }
   if (!ONLY || ONLY === 'mcp') {

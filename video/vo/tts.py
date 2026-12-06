@@ -7,6 +7,7 @@ Writes video/vo/out/<key>.wav (24 kHz mono, silence-trimmed) and video/vo/out/du
 import argparse
 import json
 import pathlib
+import re
 
 import numpy as np
 import soundfile as sf
@@ -46,10 +47,15 @@ def main() -> None:
             continue
         text = line.get("say", line["text"])
         parts = []
-        for _, _, audio in pipe(text, voice=voice, speed=speed, split_pattern=r"\n+"):
-            a = audio.numpy() if hasattr(audio, "numpy") else np.asarray(audio)
-            parts.append(a.astype(np.float32))
-            parts.append(np.zeros(int(SR * 0.18), dtype=np.float32))  # breath between sentence chunks
+        # "..." marks a deliberate dramatic pause (Kokoro alone barely pauses on it)
+        segs = [s for s in re.split(r"\s*\.\.\.\s*", text) if s.strip()]
+        for k, seg in enumerate(segs):
+            if k:
+                parts.append(np.zeros(int(SR * 0.45), dtype=np.float32))
+            for _, _, audio in pipe(seg, voice=voice, speed=speed, split_pattern=r"\n+"):
+                a = audio.numpy() if hasattr(audio, "numpy") else np.asarray(audio)
+                parts.append(trim(a.astype(np.float32), pad_ms=60))
+                parts.append(np.zeros(int(SR * 0.18), dtype=np.float32))  # breath between sentence chunks
         a = trim(np.concatenate(parts))
         sf.write(OUT / f"{key}.wav", a, SR, subtype="PCM_16")
         durations[key] = round(a.size / SR * 1000)

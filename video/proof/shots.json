@@ -1,5 +1,22 @@
 [
-  { "file": "jira-conway.jpg", "url": "conway-sim.atlassian.net/jira/apps/conway", "label": "Inside Jira · the 6-move plan, guardrails OK" },
-  { "file": "confluence-brief.jpg", "url": "conway-sim.atlassian.net/wiki/spaces/MFS/pages/196619", "label": "Published to Confluence · Reorg Readiness Brief" },
-  { "file": "confluence-moves.jpg", "url": "conway-sim.atlassian.net/wiki/spaces/MFS/pages/196619", "label": "Before / after, and every move in order" }
+  {
+    "file": "jira-conway.jpg",
+    "url": "conway-sim.atlassian.net/jira/apps/conway",
+    "label": "Inside Jira · the 6-move plan, guardrails OK"
+  },
+  {
+    "file": "jira-publish.jpg",
+    "url": "conway-sim.atlassian.net/jira/apps/conway",
+    "label": "Publish → the brief is live in Confluence"
+  },
+  {
+    "file": "confluence-brief.jpg",
+    "url": "conway-sim.atlassian.net/wiki/spaces/MFS/pages/196619",
+    "label": "Reorg Readiness Brief in Confluence"
+  },
+  {
+    "file": "confluence-moves.jpg",
+    "url": "conway-sim.atlassian.net/wiki/spaces/MFS/pages/196619",
+    "label": "Before / after, and every move in order"
+  }
 ]

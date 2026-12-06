@@ -13,8 +13,8 @@
     },
     {
       "key": "intro",
-      "text": "This is Conway: a flight simulator for org design, built natively on Atlassian Forge for Jira, Confluence, Rovo and the Teamwork Graph.",
-      "say": "This is Conway. A flight simulator for org design, built natively on Atlassian Forge, for Jira, Confluence, Rovo, and the Teamwork Graph."
+      "text": "This is Conway: a flight simulator for org design, for the engineering leaders who plan reorgs. Built natively on Atlassian Forge for Jira, Confluence, Rovo and the Teamwork Graph.",
+      "say": "This is Conway. A flight simulator for org design, for the engineering leaders who plan reorgs. Built natively on Atlassian Forge, for Jira, Confluence, Rovo, and the Teamwork Graph."
     },
     {
       "key": "s1",
@@ -22,12 +22,13 @@
     },
     {
       "key": "s2",
-      "text": "One click, and Conway replays ninety days of real collaboration from Jira and Confluence. Every org chart is a polite fiction."
+      "text": "One click, and Conway replays ninety days of real collaboration from Jira and Confluence. Every org chart is a polite fiction.",
+      "say": "One click... and Conway replays ninety days of real collaboration from Jira and Confluence. ... Every org chart is a polite fiction."
     },
     {
       "key": "s3",
-      "text": "4.7 handoffs for every epic. 42% of all collaboration crosses a team boundary. And Platform & Data is running at 85% cognitive load.",
-      "say": "Four point seven handoffs for every epic. Forty-two percent of all collaboration crosses a team boundary. And Platform and Data is running at eighty-five percent cognitive load."
+      "text": "Every epic bounces between teams 4.7 times. 42% of all collaboration crosses a team boundary. And Platform & Data is running at 85% cognitive load.",
+      "say": "Every [epic](/ˈɛpɪk/) bounces between teams, four point seven times. Forty-two percent of all collaboration crosses a team boundary. And Platform and Data is running at eighty-five percent cognitive load."
     },
     {
       "key": "s4",
@@ -46,7 +47,7 @@
     {
       "key": "s6b",
       "text": "Handoffs drop. But Ines is the only editor of six critical runbooks. Algorithms don't know who holds the keys at two in the morning. Conway does.",
-      "say": "Handoffs drop. But Inez is the only editor of six critical runbooks. Algorithms don't know who holds the keys at two in the morning. Conway does."
+      "say": "Handoffs drop. ... But Inez is the only editor of six critical runbooks. ... Algorithms don't know who holds the keys at two in the morning. ... Conway does."
     },
     {
       "key": "s7a",
@@ -73,7 +74,8 @@
     },
     {
       "key": "proof",
-      "text": "And this isn't a mock-up. Here's Conway running inside Jira on a live Atlassian site, and the brief it wrote into Confluence."
+      "text": "And this isn't a mock-up. This is Conway running inside Jira on a live Atlassian site. One click on Publish, and the Readiness Brief lands in Confluence: the before and after, and every move in order.",
+      "say": "And this isn't a mock-up. This is Conway, running inside Jira, on a live Atlassian site. One click on Publish... and the Readiness Brief lands in Confluence. The before and after, and every move, in order."
     },
     {
       "key": "mcp",
