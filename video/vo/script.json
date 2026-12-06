@@ -1,0 +1,93 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "note": "text = on-screen subtitle; say = what the TTS reads (phonetic respellings). Every number comes from the engine (see events.json plan).",
+  "lines": [
+    {
+      "key": "cold1",
+      "text": "Every reorg is a deploy to production with no staging environment."
+    },
+    {
+      "key": "cold2",
+      "text": "Someone redraws the boxes on a slide, announces it on Monday, and three weeks later learns that the one engineer who could run the payout failover now sits on a different team."
+    },
+    {
+      "key": "intro",
+      "text": "This is Conway: a flight simulator for org design, built natively on Atlassian Forge for Jira, Confluence, Rovo and the Teamwork Graph.",
+      "say": "This is Conway. A flight simulator for org design, built natively on Atlassian Forge, for Jira, Confluence, Rovo, and the Teamwork Graph."
+    },
+    {
+      "key": "s1",
+      "text": "Meet Kestrel Pay. Forty-two engineers, six teams, one tidy reporting tree. That's how they think they work."
+    },
+    {
+      "key": "s2",
+      "text": "One click, and Conway replays ninety days of real collaboration from Jira and Confluence. Every org chart is a polite fiction."
+    },
+    {
+      "key": "s3",
+      "text": "4.7 handoffs for every epic. 42% of all collaboration crosses a team boundary. And Platform & Data is running at 85% cognitive load.",
+      "say": "Four point seven handoffs for every epic. Forty-two percent of all collaboration crosses a team boundary. And Platform and Data is running at eighty-five percent cognitive load."
+    },
+    {
+      "key": "s4",
+      "text": "Nothing here is a black box. Click any line and you see the evidence behind it: the real issues, the blocking links, the runbooks people edit together."
+    },
+    {
+      "key": "s5",
+      "text": "Now ask a better question: what teams does the work actually want? Deterministic Louvain community detection finds a team hiding across five existing ones: Instant Payouts. No LLM guesswork. Same answer, every time.",
+      "say": "Now ask a better question. What teams does the work actually want? Deterministic Loo-vahn community detection finds a team hiding across five existing ones. Instant Payouts. No L L M guesswork. Same answer, every time."
+    },
+    {
+      "key": "s6a",
+      "text": "Leadership's first instinct? Move Ines, the staff engineer, onto Instant Payouts.",
+      "say": "Leadership's first instinct? Move Inez, the staff engineer, onto Instant Payouts."
+    },
+    {
+      "key": "s6b",
+      "text": "Handoffs drop. But Ines is the only editor of six critical runbooks. Algorithms don't know who holds the keys at two in the morning. Conway does.",
+      "say": "Handoffs drop. But Inez is the only editor of six critical runbooks. Algorithms don't know who holds the keys at two in the morning. Conway does."
+    },
+    {
+      "key": "s7a",
+      "text": "So undo, and ask Rovo instead: cut handoffs under two per epic, keep every team below 80%, leave zero orphaned runbooks. Rovo turns that goal into constraints, and a deterministic beam search does the maths.",
+      "say": "So, undo, and ask Rovo instead. Cut handoffs under two per epic, keep every team below eighty percent, and leave zero orphaned runbooks. Rovo turns that goal into constraints, and a deterministic beam search does the math."
+    },
+    {
+      "key": "s7b",
+      "text": "Six moves land on the dials, one by one. Handoffs down 78%. Zero orphaned runbooks. Every team under 80%. Roughly four and a half days of waiting removed from every epic.",
+      "say": "Six moves land on the dials, one by one. Handoffs, down seventy-eight percent. Zero orphaned runbooks. Every team under eighty percent. That's roughly four and a half days of waiting, removed from every epic."
+    },
+    {
+      "key": "s8",
+      "text": "The Diff lens shows exactly what changes: six moves, and not a single headcount cut."
+    },
+    {
+      "key": "s9",
+      "text": "Because Conway is built for clarity, never surveillance. One switch turns every name into a stable alias, on screen and in the brief."
+    },
+    {
+      "key": "s10",
+      "text": "Then one click publishes a Reorg Readiness Brief straight to Confluence: before and after, the ordered moves, and a runbook handover checklist.",
+      "say": "Then, one click publishes a Re-org Readiness Brief straight to Confluence. Before and after, the ordered moves, and a runbook handover checklist."
+    },
+    {
+      "key": "proof",
+      "text": "And this isn't a mock-up. Here's Conway running inside Jira on a live Atlassian site, and the brief it wrote into Confluence."
+    },
+    {
+      "key": "mcp",
+      "text": "The same engine is a Rovo agent with four actions, and a Forge MCP server, so any AI agent can ask Conway before it reorganises anything.",
+      "say": "The same engine is a Rovo agent with four actions, and a Forge M C P server. So any A I agent can ask Conway before it reorganizes anything."
+    },
+    {
+      "key": "arch",
+      "text": "It all runs on Atlassian. Conway reads Jira, Confluence and the Teamwork Graph as you, computes inside Forge, and nothing ever leaves your site."
+    },
+    {
+      "key": "close",
+      "text": "Don't ship a reorg you haven't simulated. Conway.",
+      "say": "Don't ship a re-org you haven't simulated. ... Conway."
+    }
+  ]
+}

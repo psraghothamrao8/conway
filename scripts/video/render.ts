@@ -20,7 +20,65 @@ const FPS = 60;
 const DT = 1000 / FPS;
 const PORT = 5199;
 const ONLY = process.env.ONLY; // e.g. ONLY=intro for a quick test
+const LIMIT_S = Number(process.env.LIMIT_S ?? 0); // stop the story after N seconds (quick look)
 fs.mkdirSync(OUT, { recursive: true });
+
+// ---------------------------------------------------------------- voice-over timing (video/vo/tts.py)
+const VO_DUR = path.join(ROOT, 'video/vo/out/durations.json');
+const vo: Record<string, number> = fs.existsSync(VO_DUR) ? JSON.parse(fs.readFileSync(VO_DUR, 'utf8')) : {};
+const voMs = (k: string) => vo[k] ?? 0;
+const PROOF_DIR = path.join(ROOT, 'video/proof');
+
+// ---------------------------------------------------------------- camera rig (CSS transform on #root; DSF 2 keeps zooms crisp)
+type Cam = { z: number; cx: number; cy: number };
+const VW = 1440;
+const VH = 810;
+const clampCam = (c: Cam): Cam => {
+  const w = VW / c.z;
+  const h = VH / c.z;
+  return { z: c.z, cx: Math.min(VW - w / 2, Math.max(w / 2, c.cx)), cy: Math.min(VH - h / 2, Math.max(h / 2, c.cy)) };
+};
+const FULL: Cam = { z: 1, cx: 720, cy: 405 };
+// Shot list per story beat: [ms after the beat, move duration, target]
+const SHOTS: Record<string, [number, number, Cam][]> = {
+  // Graph shots keep the top bar whole (or out) and the dials bar out; dial shots show it whole.
+  s1: [[0, 1000, { z: 1.08, cx: 680, cy: 375 }], [1000, 5200, { z: 1.2, cx: 600, cy: 337 }]],
+  s2: [[0, 700, { z: 1.0, cx: 720, cy: 405 }], [1300, 6500, { z: 1.2, cx: 600, cy: 337 }]],
+  s3: [[150, 1300, { z: 1.42, cx: 720, cy: 760 }]],
+  s4: [[250, 1400, { z: 1.3, cx: 960, cy: 370 }]],
+  s5: [[0, 1300, { z: 1.08, cx: 680, cy: 375 }], [1500, 7500, { z: 1.2, cx: 600, cy: 337 }]],
+  s6a: [[0, 1400, { z: 1.32, cx: 500, cy: 363 }]],
+  s6b: [[2300, 1500, { z: 1.45, cx: 1000, cy: 330 }]],
+  s7a: [[500, 1500, { z: 1.5, cx: 1000, cy: 322 }]],
+  s7b: [[0, 1600, FULL]],
+  s8: [[0, 1400, { z: 1.2, cx: 600, cy: 337 }]],
+  s9: [[0, 1500, { z: 1.38, cx: 500, cy: 365 }]],
+  s10: [[400, 1500, { z: 1.12, cx: 720, cy: 405 }]],
+  end: [[0, 900, FULL]],
+};
+const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+class Rig {
+  cam: Cam = { ...FULL };
+  moves: { start: number; dur: number; to: Cam; from?: Cam }[] = [];
+  add(at: number, dur: number, to: Cam) {
+    this.moves.push({ start: at, dur, to: clampCam(to) });
+    this.moves.sort((a, b) => a.start - b.start);
+  }
+  at(t: number): Cam {
+    let active: (typeof this.moves)[number] | undefined;
+    for (const m of this.moves) {
+      if (m.start > t) break;
+      if (!m.from) m.from = { ...this.cam };
+      active = m;
+    }
+    if (active) {
+      const p = easeIO(Math.min(1, Math.max(0, (t - active.start) / active.dur)));
+      const f = active.from!;
+      this.cam = { z: f.z + (active.to.z - f.z) * p, cx: f.cx + (active.to.cx - f.cx) * p, cy: f.cy + (active.to.cy - f.cy) * p };
+    }
+    return this.cam;
+  }
+}
 
 // ---------------------------------------------------------------- static server
 const FONT_DIRS = [path.join(ROOT, 'static/conway-ui/node_modules/@fontsource/inter/files'), path.join(ROOT, 'static/conway-ui/node_modules/@fontsource/jetbrains-mono/files')];
@@ -30,6 +88,7 @@ const server = http.createServer((req, res) => {
   let file: string | null = null;
   if (url.startsWith('/app/')) file = path.join(ROOT, 'static/conway-ui/build', url.slice(5) || 'index.html');
   else if (url.startsWith('/cards/')) file = path.join(ROOT, 'video/cards', url.slice(7));
+  else if (url.startsWith('/proof/')) file = path.join(PROOF_DIR, url.slice(7));
   else if (url.startsWith('/fonts/')) file = FONT_DIRS.map((d) => path.join(d, url.slice(7))).find((f) => fs.existsSync(f)) ?? null;
   if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404);
@@ -89,12 +148,15 @@ const tNow = () => (frameNo * 1000) / FPS;
 
 async function main() {
   await new Promise<void>((r) => server.listen(PORT, r));
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', path.join(OUT, ONLY ? `test-${ONLY}.mp4` : 'conway-silent.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', path.join(OUT, ONLY ? `test-${ONLY}.mp4` : 'conway-silent.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--hide-scrollbars', '--force-color-profile=srgb'] });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3 });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 2 });
+  const voAt = (key: string, t: number) => {
+    if (voMs(key)) events.push({ t, type: 'vo', data: { key, ms: voMs(key) } });
+  };
 
   async function frame(page: Page) {
-    const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
+    const buf = await page.screenshot({ type: 'jpeg', quality: 92, timeout: 180000 });
     if (!ff.stdin.write(buf)) await once(ff.stdin, 'drain');
     frameNo++;
     if (frameNo % 300 === 0) console.log(`  frame ${frameNo} (${(tNow() / 1000).toFixed(1)}s)`);
@@ -114,15 +176,27 @@ async function main() {
         (window as any).CARD_DATA = d;
         (window as any).setCard(n);
       },
-      [name, data ?? {}] as const,
+      [name, { dur: ms, ...((data as object) ?? {}) }] as const,
     );
+    if (name === 'proof') await cards.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r))))));
     for (let t = 0; t < ms; t += DT) {
       await cards.evaluate((tt) => (window as any).setT(tt), t);
       await frame(cards);
     }
   }
 
-  if (!ONLY || ONLY === 'intro') await card('intro', 4600);
+  if (!ONLY || ONLY === 'cold') {
+    const t1 = voMs('cold1') + 700;
+    const t2 = voMs('cold2') || 11000;
+    voAt('cold1', tNow() + 250);
+    voAt('cold2', tNow() + t1);
+    events.push({ t: tNow() + t1 + 0.06 * t2, type: 'cold:drag' }, { t: tNow() + t1 + 0.27 * t2, type: 'cold:cal' }, { t: tNow() + t1 + 0.5 * t2, type: 'cold:alert' });
+    await card('cold', t1 + t2 + 1100, { t1, t2 });
+  }
+  if (!ONLY || ONLY === 'intro') {
+    voAt('intro', tNow() + 900);
+    await card('intro', Math.max(4600, voMs('intro') + 1700));
+  }
 
   // ---- app: Story Mode on the virtual clock
   if (!ONLY || ONLY === 'story') {
@@ -130,6 +204,16 @@ async function main() {
     app.on('pageerror', (e) => console.log('[pageerror]', e.message));
     await app.goto(`http://localhost:${PORT}/app/index.html?capture&nocoach`);
     await app.waitForFunction(() => !!(window as any).__conway);
+    await app.evaluate((v) => {
+      (window as any).__vo = v;
+      (window as any).__beatLog = [];
+      const st = document.createElement('style');
+      st.textContent = '.storybar{display:none!important} .story-btn{visibility:hidden!important} #root{transform-origin:0 0; will-change:transform}';
+      document.head.appendChild(st);
+    }, vo);
+    const rig = new Rig();
+    let beatsSeen = 0;
+    let storyT0 = 0;
     const step = (n: number) =>
       app.evaluate(async (n) => {
         const c = (window as any).__conway;
@@ -145,13 +229,16 @@ async function main() {
       (window as any).__conway.playStory();
     });
     events.push({ t: tNow(), type: 'story:start' });
+    storyT0 = tNow();
     let prev: any = null;
     let tail = -1;
     for (let i = 0; i < 60 * 130; i++) {
       await step(1);
-      const s = await app.evaluate(() => {
+      const s = await app.evaluate((seen) => {
         const st = (window as any).__conway.getState();
+        const log = ((window as any).__beatLog ?? []) as { key: string }[];
         return {
+          beats: log.slice(seen).map((b) => b.key),
           lens: st.lens,
           moves: st.moves.length,
           step: st.story?.step ?? -1,
@@ -165,7 +252,20 @@ async function main() {
           breach: st.breach?.at ?? null,
           drawer: st.drawer,
         };
-      });
+      }, beatsSeen);
+      for (const key of s.beats) {
+        const t = tNow();
+        beatsSeen++;
+        events.push({ t, type: 'beat', data: { key } });
+        voAt(key, t + (key === 's6b' ? 150 : 250));
+        for (const [at, dur, to] of SHOTS[key] ?? []) rig.add(t + at, dur, to);
+      }
+      const cam = rig.at(tNow());
+      await app.evaluate((c) => {
+        const r = document.getElementById('root')!;
+        r.style.transform = `translate(${720 - c.cx * c.z}px, ${405 - c.cy * c.z}px) scale(${c.z})`;
+      }, cam);
+      if (LIMIT_S && tNow() - storyT0 > LIMIT_S * 1000) break;
       if (prev) {
         const t = tNow();
         if (s.lens !== prev.lens) events.push({ t, type: 'lens', data: { from: prev.lens, to: s.lens } });
@@ -189,9 +289,25 @@ async function main() {
     await app.close();
   }
 
-  if (!ONLY || ONLY === 'mcp') await card('mcp', 9200, { lines: mcpLines });
-  if (!ONLY || ONLY === 'arch') await card('arch', 8000);
-  if (!ONLY || ONLY === 'close') await card('close', 7200, closeData);
+  if (!ONLY || ONLY === 'proof') {
+    const shots = fs.existsSync(PROOF_DIR) ? JSON.parse(fs.readFileSync(path.join(PROOF_DIR, 'shots.json'), 'utf8')) : [];
+    if (shots.length) {
+      voAt('proof', tNow() + 500);
+      await card('proof', Math.max(8000, voMs('proof') + 1800), { imgs: shots.map((x: any) => ({ src: `/proof/${x.file}`, label: x.label, url: x.url })) });
+    }
+  }
+  if (!ONLY || ONLY === 'mcp') {
+    voAt('mcp', tNow() + 600);
+    await card('mcp', Math.max(9200, voMs('mcp') + 2000), { lines: mcpLines });
+  }
+  if (!ONLY || ONLY === 'arch') {
+    voAt('arch', tNow() + 500);
+    await card('arch', Math.max(8000, voMs('arch') + 1800));
+  }
+  if (!ONLY || ONLY === 'close') {
+    voAt('close', tNow() + 900);
+    await card('close', Math.max(7200, voMs('close') + 4200), closeData);
+  }
   events.push({ t: tNow(), type: 'end' });
 
   ff.stdin.end();

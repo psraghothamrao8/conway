@@ -181,10 +181,11 @@ export class Scene {
 
   resize() {
     const el = this.canvas.parentElement!;
-    const r = el.getBoundingClientRect();
+    // Layout size (clientWidth/Height), not getBoundingClientRect: an ancestor CSS transform
+    // (the video camera rig) must never resize the canvas.
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
-    this.W = Math.max(320, r.width);
-    this.H = Math.max(240, r.height);
+    this.W = Math.max(320, el.clientWidth);
+    this.H = Math.max(240, el.clientHeight);
     this.canvas.width = Math.round(this.W * this.dpr);
     this.canvas.height = Math.round(this.H * this.dpr);
     this.canvas.style.width = `${this.W}px`;

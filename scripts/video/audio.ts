@@ -12,7 +12,7 @@ import path from 'node:path';
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'video/out');
 const SR = 48000;
-const ev = JSON.parse(fs.readFileSync(path.join(OUT, 'events.json'), 'utf8')) as { durationMs: number; events: { t: number; type: string; data?: any }[] };
+const ev = JSON.parse(fs.readFileSync(path.join(OUT, process.env.EVENTS ?? 'events.json'), 'utf8')) as { durationMs: number; events: { t: number; type: string; data?: any }[] };
 const N = Math.ceil(((ev.durationMs + 600) / 1000) * SR);
 const musicL = new Float32Array(N);
 const musicR = new Float32Array(N);
@@ -224,6 +224,22 @@ let typeCount = 0;
 for (const e of ev.events) {
   const t = e.t;
   switch (e.type) {
+    case 'cold:drag':
+      put(whoosh(900, false), t, 0.12);
+      put(thud, t + 950, 0.18);
+      break;
+    case 'cold:cal':
+      put(ping, t, 0.12);
+      break;
+    case 'cold:alert':
+      put(thud, t, 0.6);
+      put(caution, t + 120, 0.3);
+      put(caution, t + 900, 0.18);
+      break;
+    case 'card:proof':
+      put(whoosh(800, true), t, 0.16);
+      put(glass, t + 500, 0.18);
+      break;
     case 'card:intro':
       put(glass, t + 700, 0.35);
       put(whoosh(900, true), t + 150, 0.18);
@@ -246,7 +262,7 @@ for (const e of ev.events) {
     }
     case 'caption':
       if (e.data.step === 5 && lastCaptionStep !== 5) put(stretch(), t + 1500, 0.2);
-      if (e.data.step !== lastCaptionStep) put(glass, t, 0.06, 0.3);
+      if (e.data.step !== lastCaptionStep && !ev.events.some((x) => x.type === 'vo')) put(glass, t, 0.06, 0.3);
       lastCaptionStep = e.data.step;
       break;
     case 'spotlight':

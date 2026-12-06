@@ -36,11 +36,33 @@ On the synthetic reference org (Kestrel Pay, 42 engineers), the naive move cuts 
 ## Runs on Atlassian
 Conway is eligible for the Runs on Atlassian program, per Forge's own deployment check. All processing happens in Forge functions and the browser; nothing leaves Atlassian. It reads as the user (`asUser`), writes only the brief you choose to publish, and keeps a compact snapshot in Forge storage that Forge itself deletes after at most 24 hours (native KVS TTL). At 120 people, 15 teams and 2,000 issues, the full analysis runs in under a second.
 
+## Real-world data, scale and everyday use
+- **Messy data:** app and automation accounts (`accountType: app`) are excluded, and every signal decays exponentially (45-day time constant), so stale pages and old tickets fade out. A site without enough cross-team signal gets an honest "not enough signal yet" state instead of invented teams.
+- **Scale:** on a synthetic 120-person, 15-team, 2,000-issue org, graph assembly takes 30 ms, Louvain 30 ms and a full rebalance 0.6 s. Site reads are paged in small slices that each finish well inside Forge's 25-second resolver limit.
+- **Not just for reorg week:** re-run Conway at quarterly planning to catch cross-team coupling and single-editor runbooks creeping up before delivery slows.
+
 ## Challenges
 Making "AI org design" trustworthy. We kept the LLM out of the maths entirely. We also chose honest metrics, waiting removed measured from history, over speculative cycle-time predictions. And we made a synthetic dataset whose story emerges from the real engine rather than from scripted numbers. Our tests lock behaviours (the naive drag orphans more than 3 runbooks; the plan cuts handoffs by more than 50% with zero orphans), not decimals.
 
+## Accomplishments that we're proud of
+- **The two reveals.** The org chart explodes into the real work graph, then Louvain shows the team the work wants. Both are driven by the same engine, so a judge sees the insight instead of reading about it.
+- **A guardrail no other tool has.** The bus-factor shockwave catches the move that looks great on handoffs and would quietly orphan the runbooks only one person can run.
+- **Rovo without hallucination.** The agent never invents a move or a number. It translates goals into constraints and narrates a plan computed by deterministic code. The Rovo agent, the MCP tools and the UI always agree.
+- **Privacy by construction.** It reads as the user, offers one-click anonymisation, never colours a person red, proposes no headcount cuts, and keeps stored snapshots under a native 24-hour TTL.
+- **Production polish.** Frame-exact animation on one shared clock, reduced-motion support, keyboard support, dark mode, and an honest "not enough signal yet" state for sparse sites.
+
+## What we learned
+- Org design is a graph problem hiding inside Jira and Confluence data: handoffs, blocking links and co-edited runbooks are a far better signal than the reporting tree.
+- The most valuable thing an LLM can do here is translate intent. Leaving the maths to a deterministic optimizer made the whole product more trustworthy.
+- Forge's limits (25 s resolvers, KVS value sizes) shaped a better design: small read slices, a compact chunked snapshot, and an engine that rebalances a 120-person org in under a second.
+
 ## What's next
 Snapshots over time ("did last quarter's reorg actually help?"), Compass service ownership as a first-class input, and on-call schedules as a load signal.
+
+## Try it
+- **Code:** https://github.com/psraghothamrao8/conway
+- **Judge guide:** https://github.com/psraghothamrao8/conway/blob/main/JUDGE_TESTING.md
+- **Privacy:** https://github.com/psraghothamrao8/conway/blob/main/PRIVACY.md
 
 ## Built with
 Atlassian Forge · Custom UI · Rovo agents & actions · Forge MCP server (rovo:mcp) · Teamwork Graph API · Jira REST v3 · Confluence REST v2 · Forge KVS · TypeScript · React 19 · Canvas 2D · d3-force · graphology (Louvain) · Vite

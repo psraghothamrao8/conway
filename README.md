@@ -123,11 +123,21 @@ The Forge docs say that from 5 Jan 2027, apps with `rovo:mcp` must define `app.r
 
 ## Demo video
 
+The voiced cut (about 3:15, 1080p60) is produced entirely from this repo:
+
 ```
-npm run video:render              # UI build + frame-exact 1080p60 render → video/out/conway-silent.mp4 + events.json
-npm run video:audio               # original synthesized music + SFX, synced to events → mix.wav, music.wav, sfx.wav
-npx tsx scripts/video/vo.ts       # voice-over script pinned to the real timings → video/VO_SCRIPT.md
-npm run video:mux                 # loudness-normalised (−16 LUFS) mix → video/out/conway-demo.mp4
+<venv>/python video/vo/tts.py     # Kokoro neural TTS (Apache-2.0, offline) voices video/vo/script.json → video/vo/out/*.wav
+<venv>/python video/vo/qa.py      # Whisper transcribes every clip and diffs it against the script (catches mispronunciations)
+npm run ui:build
+npx tsx scripts/video/render.ts   # frame-exact render: Story Mode re-timed to the voice, camera rig, cold open, live proof shots
+npx tsx scripts/video/audio.ts    # original synthesized music + SFX, synced to the render's events
+npx tsx scripts/video/mix.ts      # voice on its beats, music ducked under it, -14 LUFS → video/out/conway-final.mp4 + conway.srt
+npx tsx scripts/video/gallery.ts  # Devpost gallery stills → docs/gallery/
 ```
 
-The render steps the app's virtual clock (`?capture`) one 1/60 s frame at a time, so the output is perfectly smooth on any machine and identical on every run. `video/VO_SCRIPT.md` gives each voice-over line's spoken length against its on-screen window. To add your voice, duck `music.wav` under it and keep `sfx.wav` as is.
+How it works:
+- **Voice-driven timing.** The renderer passes each narration clip's length into Story Mode (`window.__vo`). Every beat holds until its line has finished, so picture and voice never drift. The product itself ignores this.
+- **Camera.** A CSS transform on the app root, rendered at 2× device pixels and downsampled to 1080p, gives sub-pixel, perfectly sharp punch-ins and pans per beat.
+- **Live proof.** `video/proof/` holds real screenshots of Conway inside Jira and the brief it published to Confluence on `conway-sim.atlassian.net`.
+
+`<venv>` is a Python 3.12 venv with `kokoro`, `soundfile` and `faster-whisper`.

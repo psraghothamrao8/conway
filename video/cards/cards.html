@@ -55,9 +55,72 @@
   .stat .l { font-size: 14px; color: var(--ink2); margin-top: 6px; line-height: 1.4; }
   #close .brand { margin-top: 58px; display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .14em; font-size: 22px; }
   #close .fine { margin-top: 18px; font-size: 13px; color: var(--ink3); }
+  /* cold open (dark) */
+  #cold { background: radial-gradient(1200px 700px at 50% 40%, #13203A 0%, #0A1222 70%); color: #E9EEF7; }
+  #cold .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 48px 48px; }
+  #cold .head { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-weight: 700; font-size: 58px; letter-spacing: -0.03em; line-height: 1.12; }
+  #cold .head span { display: inline-block; white-space: pre; }
+  #cold .head .em { color: #FF8F73; }
+  #cold .slide { position: absolute; left: 150px; top: 190px; width: 640px; height: 400px; background: #fff; border-radius: 14px; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); color: var(--ink); overflow: hidden; }
+  #cold .slide .sbar { height: 34px; background: #EEF1F6; display: flex; align-items: center; padding: 0 14px; gap: 7px; font-size: 12.5px; color: var(--ink2); }
+  #cold .slide .sbar i { width: 10px; height: 10px; border-radius: 50%; background: #C9D1DE; display: inline-block; }
+  #cold .slide .stitle { position: absolute; left: 30px; top: 52px; font-weight: 700; font-size: 22px; }
+  #cold .team { position: absolute; top: 120px; width: 170px; height: 230px; border: 2px dashed #C9D1DE; border-radius: 12px; }
+  #cold .team .tn { position: absolute; top: -12px; left: 12px; background: #fff; padding: 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink2); letter-spacing: .04em; }
+  #cold .pp { position: absolute; width: 130px; height: 34px; border-radius: 8px; background: #F1F4F9; border: 1px solid #DFE3EB; font-size: 13px; font-weight: 600; display: flex; align-items: center; padding: 0 10px; gap: 8px; }
+  #cold .pp b { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  #cold .pp.star { background: #FFF4E5; border-color: #F5B76B; }
+  #cold .cursor { position: absolute; width: 22px; height: 22px; }
+  #cold .cal { position: absolute; left: 860px; top: 210px; width: 420px; padding: 18px 20px; border-radius: 14px; background: #1B2A47; border: 1px solid rgba(255,255,255,.1); }
+  #cold .cal .k { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: #8FB2FF; text-transform: uppercase; }
+  #cold .cal .t { font-size: 22px; font-weight: 700; margin-top: 6px; }
+  #cold .cal .d { font-size: 15px; color: #A9B6CC; margin-top: 4px; }
+  #cold .later { position: absolute; left: 860px; top: 370px; font: 600 15px 'JetBrains Mono', monospace; color: #A9B6CC; letter-spacing: .08em; }
+  #cold .alert { position: absolute; left: 860px; top: 410px; width: 420px; padding: 18px 20px; border-radius: 14px; background: #3A1410; border: 1px solid #DE350B; box-shadow: 0 0 0 0 rgba(222,53,11,.5); }
+  #cold .alert .k { font: 700 12.5px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #FF8F73; }
+  #cold .alert .t { font-size: 21px; font-weight: 700; margin-top: 8px; color: #FFE3DB; line-height: 1.25; }
+  #cold .alert .d { font-size: 15px; color: #F2B8A8; margin-top: 8px; line-height: 1.4; }
+  /* live proof */
+  #proof { background: radial-gradient(1100px 650px at 50% 45%, #FFFFFF 0%, #EEF2F8 75%); }
+  #proof .kick { position: absolute; left: 0; right: 0; top: 34px; text-align: center; }
+  #proof .frame { position: absolute; left: 90px; top: 108px; width: 1260px; height: 624px; border-radius: 14px; background: #fff; box-shadow: 0 40px 90px -30px rgba(9,30,66,.5); overflow: hidden; border: 1px solid var(--hair); }
+  #proof .fbar { height: 40px; background: #F1F3F7; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--hair); }
+  #proof .fbar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  #proof .url { margin-left: 18px; flex: 1; height: 26px; border-radius: 13px; background: #fff; border: 1px solid var(--hair); display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: var(--ink2); gap: 8px; }
+  #proof .live { font: 700 11.5px 'JetBrains Mono', monospace; color: var(--emerald); background: #E3FCEF; border-radius: 6px; padding: 3px 8px; letter-spacing: .06em; }
+  #proof .shot { position: absolute; left: 0; top: 40px; right: 0; bottom: 0; overflow: hidden; }
+  #proof .shot img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 30% 20%; }
+  #proof .tag { position: absolute; right: 26px; bottom: 24px; background: rgba(9,30,66,.86); color: #fff; font-size: 16px; font-weight: 600; padding: 10px 16px; border-radius: 10px; }
 </style>
 </head>
 <body>
+<!-- COLD OPEN -->
+<div class="card" id="cold">
+  <div class="grid"></div>
+  <div class="head" id="chead"></div>
+  <div class="slide" id="cslide">
+    <div class="sbar"><i></i><i></i><i></i><span style="margin-left:8px">Q1 reorg &middot; FINAL_v7 &middot; slide 4 of 31</span></div>
+    <div class="stitle">New team structure</div>
+    <div class="team" style="left:30px"><span class="tn">PLATFORM</span></div>
+    <div class="team" style="left:235px"><span class="tn">PAYMENTS</span></div>
+    <div class="team" style="left:440px"><span class="tn">GROWTH</span></div>
+    <div id="cpeople"></div>
+    <svg class="cursor" id="ccursor" viewBox="0 0 24 24"><path d="M4 2 L4 19 L9 14.5 L12.5 21 L15 20 L11.7 13.6 L18 13.3 Z" fill="#172B4D" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="cal" id="ccal"><div class="k">Calendar &middot; Monday 09:00</div><div class="t">All-hands: our new team structure</div><div class="d">Reorg effective immediately</div></div>
+  <div class="later" id="clater">&mdash; 3 WEEKS LATER, 02:14 &mdash;</div>
+  <div class="alert" id="calert"><div class="k">SEV-1 &middot; PAYOUTS DOWN</div><div class="t">Payout failover runbook failed</div><div class="d">The only engineer who knew it moved to another team. Nobody left on Platform can run it.</div></div>
+</div>
+
+<!-- LIVE PROOF -->
+<div class="card" id="proof">
+  <div class="kick"><div class="kicker" style="color:var(--emerald)">Live on a real Atlassian site</div></div>
+  <div class="frame" id="pframe">
+    <div class="fbar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="url"><span class="live">LIVE</span><span id="purl"></span></div></div>
+    <div class="shot" id="pshots"></div>
+  </div>
+</div>
+
 <!-- INTRO -->
 <div class="card" id="intro">
   <div class="center">
@@ -145,14 +208,80 @@ function build() {
     document.getElementById('cfine').textContent = D.fine || '';
   }
   if (card === 'mcp') window.__mcpLines = D.lines || [];
+  if (card === 'cold') {
+    const words = ['Every ', 'reorg ', 'is ', 'a ', 'deploy ', 'to ', 'production', '\n', 'with ', 'no ', 'staging ', 'environment.'];
+    document.getElementById('chead').innerHTML = words.map((w) => (w === '\n' ? '<br/>' : `<span class="${/staging|environment/.test(w) ? 'em' : ''}">${w}</span>`)).join('');
+    const P = [
+      ['Ines D.', 30, 0, '#0C66E4', true], ['Tomás S.', 30, 1, '#0C66E4'], ['Jun L.', 30, 2, '#0C66E4'],
+      ['Priya R.', 235, 0, '#6E56CF'], ['Amara N.', 235, 1, '#6E56CF'],
+      ['Kenji W.', 440, 0, '#0D9488'], ['Ethan P.', 440, 1, '#0D9488'], ['Sofia M.', 440, 2, '#0D9488'],
+    ];
+    document.getElementById('cpeople').innerHTML = P.map(([n, x, r, c, star], i) => `<div class="pp ${star ? 'star' : ''}" id="cp${i}" style="left:${x + 20}px;top:${145 + r * 46}px"><b style="background:${c}"></b>${n}</div>`).join('');
+  }
+  if (card === 'proof') {
+    const imgs = D.imgs || [];
+    document.getElementById('pshots').innerHTML = imgs.map((m, i) => `<img id="pi${i}" src="${m.src}"/><div class="tag" id="pt${i}">${m.label}</div>`).join('');
+  }
   built = true;
 }
 
 window.setCard = setCard;
 window.setT = function (t) {
   if (!built) build();
+  if (card === 'cold') {
+    const D = window.CARD_DATA || {};
+    const t1 = D.t1 || 4800, t2 = D.t2 || 11000, DU = D.dur || t1 + t2 + 800;
+    // A: the headline types in word by word, holds, then lifts away
+    const lift = outCubic(clamp((t - (t1 - 350)) / 600));
+    document.querySelectorAll('#chead span').forEach((sp, i) => { const p = outCubic(clamp((t - 120 - i * 230) / 380)); sp.style.opacity = p * (1 - lift); sp.style.transform = `translateY(${(1 - p) * 18 - lift * 30}px)`; });
+    // B: the slide, the drag, the calendar, the alert (fractions of the second line's length)
+    const b = t - t1;
+    const slideIn = outCubic(clamp(b / 600));
+    const sl = document.getElementById('cslide');
+    sl.style.opacity = clamp(b / 400);
+    sl.style.transform = `translateY(${(1 - slideIn) * 30}px) scale(${0.97 + 0.03 * slideIn})`;
+    // drag Ines from PLATFORM to GROWTH
+    const dragA = 0.06 * t2, dragB = 0.24 * t2;
+    const dp = clamp((b - dragA) / (dragB - dragA));
+    const e = dp < 0.5 ? 4 * dp * dp * dp : 1 - Math.pow(-2 * dp + 2, 3) / 2;
+    const fromX = 50, fromY = 145, toX = 460, toY = 145 + 3 * 46;
+    const ines = document.getElementById('cp0');
+    if (ines) { ines.style.left = `${fromX + (toX - fromX) * e}px`; ines.style.top = `${fromY + (toY - fromY) * e}px`; ines.style.boxShadow = dp > 0 && dp < 1 ? '0 14px 24px -8px rgba(9,30,66,.35)' : 'none'; }
+    const cur = document.getElementById('ccursor');
+    cur.style.left = `${fromX + 60 + (toX - fromX) * e}px`; cur.style.top = `${fromY + 14 + (toY - fromY) * e}px`;
+    cur.style.opacity = clamp((b - dragA + 300) / 300) * (1 - clamp((b - dragB - 500) / 300));
+    fade(document.getElementById('ccal'), t, t1 + 0.27 * t2, 500, 16);
+    fade(document.getElementById('clater'), t, t1 + 0.42 * t2, 500, 10);
+    const al = document.getElementById('calert');
+    fade(al, t, t1 + 0.5 * t2, 450, 16);
+    const pulse = Math.max(0, Math.sin((b - 0.5 * t2) / 260));
+    al.style.boxShadow = b > 0.5 * t2 ? `0 0 ${18 + 26 * pulse}px ${4 * pulse}px rgba(222,53,11,${0.25 + 0.35 * pulse})` : 'none';
+    document.getElementById('cold').style.opacity = 1 - clamp((t - (DU - 500)) / 500);
+  }
+  if (card === 'proof') {
+    const D = window.CARD_DATA || {};
+    const imgs = D.imgs || [];
+    const DU = D.dur || 9000;
+    fade(document.querySelector('#proof .kick'), t, 0, 500, 10);
+    const fr = document.getElementById('pframe');
+    const pin = outCubic(clamp(t / 700));
+    fr.style.opacity = pin; fr.style.transform = `translateY(${(1 - pin) * 26}px)`;
+    const seg = DU / Math.max(1, imgs.length);
+    imgs.forEach((m, i) => {
+      const a = i * seg, local = t - a;
+      const on = clamp(local / 500) * (i === imgs.length - 1 ? 1 : 1 - clamp((local - seg + 250) / 500));
+      const img = document.getElementById('pi' + i);
+      img.style.opacity = on;
+      img.style.transform = `scale(${1.0 + 0.07 * clamp(local / seg)})`;
+      fade(document.getElementById('pt' + i), t, a + 600, 400, 8);
+      document.getElementById('pt' + i).style.opacity = on * clamp((local - 600) / 400);
+      if (on > 0.5) document.getElementById('purl').textContent = m.url;
+    });
+    document.getElementById('proof').style.opacity = 1 - clamp((t - (DU - 450)) / 450);
+  }
   if (card === 'intro') {
-    const end = 1 - clamp((t - 3900) / 600);
+    const DU = (window.CARD_DATA || {}).dur || 4600;
+    const end = 1 - clamp((t - (DU - 650)) / 600);
     const arc = document.getElementById('ilarcp');
     arc.style.strokeDashoffset = String(1 - outCubic(clamp((t - 150) / 800)));
     const settle = 1 - spring(90, 7, Math.max(0, t - 700));
@@ -167,7 +296,7 @@ window.setT = function (t) {
     document.querySelector('#intro .center').style.opacity = end;
   }
   if (card === 'mcp') {
-    const end = 1 - clamp((t - 8600) / 500);
+    const end = 1 - clamp((t - (((window.CARD_DATA || {}).dur || 9200) - 550)) / 500);
     fade(document.getElementById('mterm'), t, 0, 500, 20);
     fade(document.getElementById('mside'), t, 300, 500, 20);
     const lines = window.__mcpLines;
@@ -186,7 +315,7 @@ window.setT = function (t) {
     document.getElementById('mcp').style.opacity = end;
   }
   if (card === 'arch') {
-    const end = 1 - clamp((t - 7500) / 500);
+    const end = 1 - clamp((t - (((window.CARD_DATA || {}).dur || 8000) - 500)) / 500);
     fade(document.querySelector('#arch .title'), t, 0);
     const order = ['jira', 'conf', 'twg', 'forge', 'engine', 'ui', 'rovo', 'mcp', 'brief'];
     const at = { jira: 300, conf: 420, twg: 540, forge: 1100, engine: 1700, ui: 2600, rovo: 2750, mcp: 2900, brief: 3050 };
