@@ -6,6 +6,8 @@ Conway reads 90 days of real collaboration (who hands work to whom, which issues
 
 ![Conway](docs/poster.png)
 
+**Judges:** start with [JUDGE_TESTING.md](JUDGE_TESTING.md) (install, a 3-minute tour, Rovo and MCP). Privacy: [PRIVACY.md](PRIVACY.md).
+
 ## What's in the box
 
 | Piece | Where | What it does |
@@ -88,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File scripts/redeploy.ps1 -Upgrade          
 powershell -ExecutionPolicy Bypass -File scripts/redeploy.ps1 -Environment production  # the build judges install
 ```
 
-**Installation link (required by the Codegeist rules):** after the production deploy, go to [developer console](https://developer.atlassian.com/console/myapps/) → Conway → **Distribution** → Edit → **Sharing** (not "within organization", so judges outside your org can install). Fill in the app details, pick **Jira and Confluence**, save, and copy the link into `JUDGE_TESTING.md`.
+**Installation link (required by the Codegeist rules):** sharing has been on since 6 Dec 2026 (*Sharing with anyone*, Jira + Confluence; support via this repo's Issues, privacy via `PRIVACY.md`). The link covers the latest production deploy. To change it, go to [developer console](https://developer.atlassian.com/console/myapps/) → Conway → **Distribution** → Edit → **Sharing** (not "within organization", so judges outside your org can install). Fill in the app details, pick **Jira and Confluence**, save, and copy the link into `JUDGE_TESTING.md`.
 
 ### Before 5 Jan 2027: `app.rovo` metadata
 
