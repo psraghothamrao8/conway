@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Conway video cards</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url(/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: Inter; font-weight: 500; src: url(/fonts/inter-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: Inter; font-weight: 600; src: url(/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: Inter; font-weight: 700; src: url(/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url(/fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url(/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'); }
+  :root { --canvas:#F7F8FA; --dot:#DCE1EA; --panel:#fff; --hair:#DFE3EB; --ink:#172B4D; --ink2:#5E6C84; --ink3:#8993A4; --cobalt:#0C66E4; --coral:#DE350B; --emerald:#0B875B; --ochre:#D97706; --violet:#6E56CF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 810px; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 24px 24px; }
+  .card { position: absolute; inset: 0; display: none; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  /* intro */
+  #intro .center { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; }
+  #intro .word { font-weight: 700; font-size: 64px; letter-spacing: 0.14em; margin-top: 18px; }
+  #intro .word span { display: inline-block; }
+  #intro .tag { font-size: 30px; font-weight: 600; margin-top: 16px; letter-spacing: -0.01em; }
+  #intro .sub { font-size: 18px; color: var(--ink2); margin-top: 10px; }
+  #intro .forge { margin-top: 26px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink2); padding: 7px 12px; border: 1px solid var(--hair); border-radius: 16px; background: #fff; }
+  /* mcp */
+  #mcp .term { position: absolute; left: 70px; top: 110px; width: 820px; height: 590px; background: #0D1117; border-radius: 14px; box-shadow: 0 30px 60px -20px rgba(9,30,66,.45); overflow: hidden; }
+  #mcp .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #161B22; color: #8B949E; font-size: 12.5px; }
+  #mcp .bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  #mcp pre { margin: 0; padding: 18px 22px; font: 500 14.2px/1.62 'JetBrains Mono', monospace; color: #E6EDF3; white-space: pre-wrap; }
+  #mcp .k { color: #79C0FF; } #mcp .s { color: #A5D6FF; } #mcp .n { color: #FFA657; } #mcp .g { color: #7EE787; } #mcp .c { color: #8B949E; } #mcp .p { color: #D2A8FF; }
+  #mcp .side { position: absolute; left: 940px; top: 170px; width: 440px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+  .h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-top: 10px; }
+  .para { font-size: 18px; line-height: 1.55; color: var(--ink2); margin-top: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { font: 600 13.5px 'JetBrains Mono', monospace; padding: 7px 11px; border-radius: 8px; background: #F3F0FF; color: var(--violet); border: 1px solid rgba(110,86,207,.25); }
+  /* arch */
+  #arch .title { position: absolute; left: 0; right: 0; top: 54px; text-align: center; }
+  #arch .title .h1 { font-size: 34px; }
+  .box { position: absolute; background: #fff; border: 1px solid var(--hair); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 24px -10px rgba(9,30,66,.18); }
+  .box .t { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .box .d { font-size: 13px; color: var(--ink2); margin-top: 5px; line-height: 1.45; }
+  .box.engine { border: 2px solid var(--cobalt); background: linear-gradient(180deg,#F5F9FF,#fff); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  #arch svg.wires { position: absolute; inset: 0; }
+  #arch .foot { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center; font-size: 16px; font-weight: 600; color: var(--emerald); }
+  /* close */
+  #close .center { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+  #close .big { font-size: 52px; font-weight: 700; letter-spacing: -0.025em; }
+  .stats { display: flex; justify-content: center; gap: 18px; margin-top: 46px; }
+  .stat { width: 268px; padding: 20px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--hair); box-shadow: 0 14px 30px -14px rgba(9,30,66,.25); text-align: left; }
+  .stat .v { font: 700 40px 'JetBrains Mono', monospace; letter-spacing: -0.03em; color: var(--emerald); }
+  .stat .l { font-size: 14px; color: var(--ink2); margin-top: 6px; line-height: 1.4; }
+  #close .brand { margin-top: 58px; display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .14em; font-size: 22px; }
+  #close .fine { margin-top: 18px; font-size: 13px; color: var(--ink3); }
+</style>
+</head>
+<body>
+<!-- INTRO -->
+<div class="card" id="intro">
+  <div class="center">
+    <svg id="ilogo" width="128" height="128" viewBox="0 0 24 24" fill="none">
+      <g id="ilarc"><path id="ilarcp" d="M18.4 6.1 A8.6 8.6 0 1 0 18.4 17.9" stroke="#0C66E4" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" /></g>
+      <g id="ilbr"><path d="M14.2 8.2 H10.2 V15.8 H14.2" stroke="#172B4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g id="illines" stroke="#0C66E4" stroke-width="1.1" stroke-linecap="round"><line x1="10.2" y1="8.2" x2="7.3" y2="5.7"/><line x1="10.2" y1="12" x2="3.6" y2="12"/><line x1="10.2" y1="15.8" x2="7.3" y2="18.3"/></g>
+    </svg>
+    <div class="word" id="iword"></div>
+    <div class="tag" id="itag">Simulate your org before you ship a reorg.</div>
+    <div class="sub" id="isub">A flight simulator for org design &middot; Jira &middot; Confluence &middot; Rovo &middot; Teamwork Graph</div>
+    <div><span class="forge" id="iforge">Built on Atlassian Forge &middot; Codegeist 2026</span></div>
+  </div>
+</div>
+
+<!-- MCP -->
+<div class="card" id="mcp">
+  <div class="term" id="mterm">
+    <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin-left:10px">mcp-client &mdash; conway-mcp</span></div>
+    <pre id="mpre"></pre>
+  </div>
+  <div class="side" id="mside">
+    <div class="kicker">rovo:mcp &middot; Forge MCP server</div>
+    <div class="h1">The same engine, as a tool any agent can call.</div>
+    <div class="para">External AI clients reach Conway through the Forge MCP server. They get the exact <b>rebalance-org</b> plan the UI shows: same inputs, same plan, every time.</div>
+    <div class="chips"><span class="chip">simulate-reorg</span><span class="chip">discover-teams</span><span class="chip">rebalance-org</span><span class="chip">explain-team</span></div>
+  </div>
+</div>
+
+<!-- ARCH -->
+<div class="card" id="arch">
+  <div class="title"><div class="kicker" style="color:var(--cobalt)">Architecture</div><div class="h1">One deterministic engine. Three ways in.</div></div>
+  <svg class="wires" id="awires" width="1440" height="810"></svg>
+  <div id="aboxes"></div>
+  <div class="foot" id="afoot">Runs on Atlassian. Reads as you; writes only the brief you publish. No data leaves your site.</div>
+</div>
+
+<!-- CLOSE -->
+<div class="card" id="close">
+  <div class="center">
+    <div class="big" id="cbig">Don&rsquo;t ship a reorg you haven&rsquo;t simulated.</div>
+    <div class="stats" id="cstats"></div>
+    <div class="brand" id="cbrand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M18.4 6.1 A8.6 8.6 0 1 0 18.4 17.9" stroke="#0C66E4" stroke-width="2.1" stroke-linecap="round"/><path d="M14.2 8.2 H10.2 V15.8 H14.2" stroke="#172B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#0C66E4" stroke-width="1.25" stroke-linecap="round" opacity=".75"><line x1="10.2" y1="8.2" x2="7.3" y2="5.7"/><line x1="10.2" y1="12" x2="3.6" y2="12"/><line x1="10.2" y1="15.8" x2="7.3" y2="18.3"/></g></svg>
+      CONWAY
+    </div>
+    <div class="fine" id="cfine"></div>
+  </div>
+</div>
+
+<script>
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const outCubic = (t) => 1 - Math.pow(1 - t, 3);
+const inCubic = (t) => t * t * t;
+function spring(k, d, ms) { const t = ms / 1000, w0 = Math.sqrt(k), z = d / (2 * w0); if (z < 1) { const wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)); } return 1 - Math.exp(-w0 * t) * (1 + w0 * t); }
+const fade = (el, t, a, dur = 420, dy = 14) => { const p = outCubic(clamp((t - a) / dur)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const DATA = window.CARD_DATA || {};
+let card = new URLSearchParams(location.search).get('card') || 'intro';
+let built = false;
+
+function setCard(c) { card = c; document.querySelectorAll('.card').forEach((e) => (e.style.display = 'none')); document.getElementById(c).style.display = 'block'; built = false; }
+
+function build() {
+  const D = window.CARD_DATA || {};
+  if (card === 'intro') document.getElementById('iword').innerHTML = 'CONWAY'.split('').map((c) => `<span>${c}</span>`).join('');
+  if (card === 'arch') {
+    const B = [
+      ['jira', 120, 150, 330, 'Jira', 'Issues, epics, assignee changelogs, blocking links, comments', '#0C66E4'],
+      ['conf', 555, 150, 330, 'Confluence', 'Pages, versions, co-editors, page comments', '#0D9488'],
+      ['twg', 990, 150, 330, 'Teams', 'Atlassian Team field (Teamwork Graph), or project = team', '#6E56CF'],
+      ['forge', 470, 312, 500, 'Forge resolvers', 'asUser, read-only, small slices well under 25 s · KVS snapshot, 24 h expiry', '#475569'],
+      ['engine', 420, 446, 600, 'Conway engine (shared TypeScript)', 'Time-decayed collaboration graph · handoffs per epic · bus factor · seeded Louvain · deterministic beam search', '#0C66E4'],
+      ['ui', 70, 620, 300, 'Custom UI', 'Canvas 2D, 4 lenses, 13 animations, Story Mode', '#0C66E4'],
+      ['rovo', 400, 620, 300, 'Rovo agent', '4 actions; Rovo translates goals, never invents moves', '#6E56CF'],
+      ['mcp', 730, 620, 300, 'rovo:mcp', 'Same 4 tools for external AI clients', '#6E56CF'],
+      ['brief', 1060, 620, 310, 'Confluence brief', 'Storage-format page + snapshot PNG + runbook checklist', '#0D9488'],
+    ];
+    document.getElementById('aboxes').innerHTML = B.map(([id, x, y, w, t, d, c]) => `<div class="box ${id === 'engine' ? 'engine' : ''}" id="b-${id}" style="left:${x}px;top:${y}px;width:${w}px"><div class="t"><span class="dot" style="background:${c}"></span>${t}</div><div class="d">${d}</div></div>`).join('');
+    const W = [['jira', 'forge'], ['conf', 'forge'], ['twg', 'forge'], ['forge', 'engine'], ['engine', 'ui'], ['engine', 'rovo'], ['engine', 'mcp'], ['engine', 'brief']];
+    window.__wires = W;
+  }
+  if (card === 'close') {
+    const S = D.stats || [];
+    document.getElementById('cstats').innerHTML = S.map((s, i) => `<div class="stat" id="cs${i}"><div class="v" id="csv${i}">${s.v}</div><div class="l">${s.l}</div></div>`).join('');
+    document.getElementById('cfine').textContent = D.fine || '';
+  }
+  if (card === 'mcp') window.__mcpLines = D.lines || [];
+  built = true;
+}
+
+window.setCard = setCard;
+window.setT = function (t) {
+  if (!built) build();
+  if (card === 'intro') {
+    const end = 1 - clamp((t - 3900) / 600);
+    const arc = document.getElementById('ilarcp');
+    arc.style.strokeDashoffset = String(1 - outCubic(clamp((t - 150) / 800)));
+    const settle = 1 - spring(90, 7, Math.max(0, t - 700));
+    document.getElementById('ilarc').setAttribute('transform', `rotate(${16 * settle} 12 12)`);
+    document.getElementById('ilbr').setAttribute('transform', `translate(${-3 * settle - (1 - clamp((t - 350) / 450)) * 6} 0)`);
+    document.getElementById('ilbr').style.opacity = clamp((t - 350) / 300);
+    document.getElementById('illines').style.opacity = 0.75 * clamp((t - 800) / 300);
+    document.querySelectorAll('#iword span').forEach((s, i) => fade(s, t, 1000 + i * 55, 360, 10));
+    fade(document.getElementById('itag'), t, 1650);
+    fade(document.getElementById('isub'), t, 2150);
+    fade(document.getElementById('iforge'), t, 2550);
+    document.querySelector('#intro .center').style.opacity = end;
+  }
+  if (card === 'mcp') {
+    const end = 1 - clamp((t - 8600) / 500);
+    fade(document.getElementById('mterm'), t, 0, 500, 20);
+    fade(document.getElementById('mside'), t, 300, 500, 20);
+    const lines = window.__mcpLines;
+    // command types, then the response streams in
+    let html = '';
+    let clock = 700;
+    for (const ln of lines) {
+      const dur = ln.type ? ln.text.length * 18 : 55;
+      const p = clamp((t - clock) / dur);
+      if (t < clock) break;
+      const shown = ln.type ? ln.text.slice(0, Math.floor(ln.text.length * p)) : ln.text;
+      html += (ln.html && p >= 1 ? ln.html : escapeHtml(shown)) + '\n';
+      clock += dur + (ln.pause || 0);
+    }
+    document.getElementById('mpre').innerHTML = html;
+    document.getElementById('mcp').style.opacity = end;
+  }
+  if (card === 'arch') {
+    const end = 1 - clamp((t - 7500) / 500);
+    fade(document.querySelector('#arch .title'), t, 0);
+    const order = ['jira', 'conf', 'twg', 'forge', 'engine', 'ui', 'rovo', 'mcp', 'brief'];
+    const at = { jira: 300, conf: 420, twg: 540, forge: 1100, engine: 1700, ui: 2600, rovo: 2750, mcp: 2900, brief: 3050 };
+    order.forEach((id) => fade(document.getElementById('b-' + id), t, at[id], 420, 12));
+    const svg = document.getElementById('awires');
+    const box = (id) => { const e = document.getElementById('b-' + id); return { x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; };
+    let s = '';
+    window.__wires.forEach(([a, b], i) => {
+      const A = box(a), B = box(b);
+      const x1 = A.x + A.w / 2, y1 = A.y + A.h, x2 = B.x + B.w / 2, y2 = B.y;
+      const start = Math.max(at[a], at[b]) + 200;
+      const p = outCubic(clamp((t - start) / 450));
+      const my = (y1 + y2) / 2;
+      const d = `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+      s += `<path d="${d}" stroke="${a === 'engine' ? '#6E56CF' : '#8993A4'}" stroke-width="2" fill="none" stroke-dasharray="1" pathLength="1" stroke-dashoffset="${1 - p}" opacity="${p > 0 ? 0.8 : 0}"/>`;
+      if (p >= 1) { const pulse = ((t - start) / 1400) % 1; s += bezDot(x1, y1, x2, y2, my, pulse, a === 'engine' ? '#6E56CF' : '#0C66E4'); }
+    });
+    svg.innerHTML = s;
+    fade(document.getElementById('afoot'), t, 3900);
+    document.getElementById('arch').style.opacity = end;
+  }
+  if (card === 'close') {
+    fade(document.getElementById('cbig'), t, 200, 600, 16);
+    const S = (window.CARD_DATA || {}).stats || [];
+    S.forEach((st, i) => {
+      const el = document.getElementById('cs' + i);
+      fade(el, t, 900 + i * 160, 500, 18);
+      const p = outCubic(clamp((t - 900 - i * 160) / 900));
+      if (st.num != null) document.getElementById('csv' + i).textContent = st.fmt.replace('{}', (st.num * p).toFixed(st.dec || 0));
+    });
+    fade(document.getElementById('cbrand'), t, 2000);
+    fade(document.getElementById('cfine'), t, 2400);
+  }
+};
+function bezDot(x1, y1, x2, y2, my, p, c) {
+  const u = 1 - p;
+  const x = u*u*u*x1 + 3*u*u*p*x1 + 3*u*p*p*x2 + p*p*p*x2;
+  const y = u*u*u*y1 + 3*u*u*p*my + 3*u*p*p*my + p*p*p*y2;
+  return `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
+}
+function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+setCard(card);
+</script>
+</body>
+</html>

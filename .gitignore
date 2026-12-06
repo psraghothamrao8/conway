@@ -1,0 +1,12 @@
+node_modules/
+static/conway-ui/node_modules/
+static/conway-ui/build/
+video/out/*.mp4
+video/out/*.wav
+shots/
+.forge/
+*.log
+out/
+.env
+.env.*
+!.env.example

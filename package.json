@@ -1,0 +1,36 @@
+{
+  "name": "conway",
+  "version": "1.0.0",
+  "description": "Conway: simulate your org before you ship a reorg. A Forge app for Jira, Confluence, Rovo and the Teamwork Graph.",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "tune": "tsx scripts/tune.ts",
+    "typecheck": "tsc --noEmit",
+    "ui:dev": "npm --prefix static/conway-ui run dev",
+    "ui:build": "npm --prefix static/conway-ui run build",
+    "build": "npm run ui:build",
+    "lint": "forge lint",
+    "video:render": "npm run ui:build && tsx scripts/video/render.ts",
+    "video:audio": "tsx scripts/video/audio.ts",
+    "video:mux": "ffmpeg -y -i video/out/mix.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 video/out/mix-norm.wav && ffmpeg -y -i video/out/conway-silent.mp4 -i video/out/mix-norm.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart video/out/conway-demo.mp4",
+    "shots": "node scripts/shoot.mjs review shots"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/kvs": "^2.1.3",
+    "@forge/resolver": "^2.0.2",
+    "graphology": "^0.26.0",
+    "graphology-communities-louvain": "^2.0.2"
+  },
+  "devDependencies": {
+    "@forge/cli": "^14.2.0",
+    "@types/node": "^22.10.0",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

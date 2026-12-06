@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@engine": ["../../src/engine/index.ts"],
+      "@engine/*": ["../../src/engine/*"],
+      "graphology": ["node_modules/graphology"],
+      "graphology-communities-louvain": ["node_modules/graphology-communities-louvain"]
+    },
+    "types": ["vite/client"]
+  },
+  "include": ["src", "../../src/engine"],
+  "exclude": ["../../src/engine/*.test.ts"]
+}
